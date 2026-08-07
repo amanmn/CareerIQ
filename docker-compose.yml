@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: careeriq-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: careeriq
+      POSTGRES_PASSWORD: careeriq_password
+      POSTGRES_DB: careeriq
+
+    ports:
+      - "5432:5432"
+    
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
